@@ -21,4 +21,20 @@ NSL-KDD (41 features per connection record: protocol, service, flags, bytes, dur
 Python, pandas, scikit-learn, Flask, SQL
 
 ## Results
-(to be added)
+## Results (baseline Random Forest, KDDTest+)
+
+| Class  | Precision | Recall | F1   |
+|--------|-----------|--------|------|
+| Normal | 0.65      | 0.97   | 0.78 |
+| Attack | 0.97      | 0.61   | 0.75 |
+
+Overall accuracy: 77%.
+
+The model rarely raises false alarms (attack precision 0.97) but misses about
+39% of attacks. KDDTest+ contains attack types absent from training, so
+recall on unseen attacks is low, a known property of NSL-KDD.
+
+Top features: src_bytes, dst_bytes, flag_SF, dst_host_same_srv_rate,
+dst_host_srv_count.
+
+Next: compare a second model and improve attack recall.
